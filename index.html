@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AZHLAM HUB — Key Hạn 15H</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: #ffffff;
+      background-color: #09090d;
+      background-image:
+        radial-gradient(circle at 50% 35%, rgba(220, 38, 38, 0.24), transparent 62%),
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .hud-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      padding: 12px;
+      background: rgba(12, 12, 16, 0.92);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      box-shadow: 0 0 36px rgba(220, 38, 38, 0.28), 0 18px 45px rgba(0, 0, 0, 0.85);
+    }
+
+    /* 4 góc HUD kiểu gaming */
+    .corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: #f4f4f5;
+      pointer-events: none;
+    }
+    .c-tl { top: 4px; left: 4px; border-top: 2.5px solid; border-left: 2.5px solid; }
+    .c-tr { top: 4px; right: 4px; border-top: 2.5px solid; border-right: 2.5px solid; }
+    .c-bl { bottom: 4px; left: 4px; border-bottom: 2.5px solid; border-left: 2.5px solid; }
+    .c-br { bottom: 4px; right: 4px; border-bottom: 2.5px solid; border-right: 2.5px solid; }
+
+    .inner {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0d0d12;
+      padding: 16px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 16px;
+    }
+
+    .logo-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #ef4444, #991b1b);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      margin: 3px 0 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #d4d4d8;
+      text-transform: uppercase;
+    }
+
+    .key-field {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(239, 68, 68, 0.75);
+      background: #13131a;
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .btn-main {
+      position: relative;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(90deg, #b91c1c 0%, #ef4444 45%, #7f1d1d 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.45);
+    }
+
+    /* vệt sáng chéo kiểu nút trong ảnh */
+    .btn-main::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      left: 16%;
+      width: 24px;
+      height: 170%;
+      background: rgba(255, 255, 255, 0.22);
+      transform: rotate(22deg);
+      pointer-events: none;
+    }
+
+    .btn-main:active {
+      transform: scale(0.99);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-sub {
+      padding: 11px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #16161e;
+      color: #f4f4f5;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: rgba(239, 68, 68, 0.65);
+    }
+
+    .meta-bar {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #121218;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #d4d4d8;
+    }
+
+    .timer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      color: #fca5a5;
+    }
+
+    .status {
+      margin-top: 12px;
+      min-height: 18px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #f87171;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="hud-wrap">
+    <span class="corner c-tl"></span>
+    <span class="corner c-tr"></span>
+    <span class="corner c-bl"></span>
+    <span class="corner c-br"></span>
+
+    <div class="inner">
+      <div class="header">
+        <div class="logo-box">ZL</div>
+        <div>
+          <h1 class="brand-title">AZHLAM HUB</h1>
+          <div class="brand-sub">CRIMSON GAMING • KEY HẠN 15H</div>
+        </div>
+      </div>
+
+      <input
+        id="keyInput"
+        class="key-field"
+        type="text"
+        value="-AZHLAM-FREE-FJNK7A28-"
+        readonly
+        aria-label="Mã Key AzhLam"
+      />
+
+      <button id="copyKeyBtn" class="btn-main" type="button">COPY KEY NGAY</button>
+
+      <div class="row-2">
+        <button id="getKeyBtn" class="btn-sub" type="button">🔑 GET KEY</button>
+        <button id="discordBtn" class="btn-sub" type="button">💬 VÀO DISCORD</button>
+      </div>
+
+      <div class="meta-bar">
+        <span>Thời gian key: <b>15h</b></span>
+        <span>Còn lại: <span id="countdown" class="timer">15:00:00</span></span>
+      </div>
+
+      <div id="status" class="status">Key sẵn sàng • Bấm COPY KEY NGAY để sao chép.</div>
+    </div>
+  </div>
+
+  <script>
+    const KEY_CODE = "-AZHLAM-FREE-FJNK7A28-";
+    const GET_KEY_URL = "https://example.com"; // Đổi link get key của bạn vào đây
+    const DISCORD_URL = "https://discord.gg/cRF7PD4Bj";
+    const DURATION_MS = 15 * 60 * 60 * 1000;
+    const STORAGE_KEY = "azhlam_hud_expire_" + KEY_CODE;
+
+    const statusEl = document.getElementById("status");
+    const countdownEl = document.getElementById("countdown");
+
+    let expireAt = Number(localStorage.getItem(STORAGE_KEY));
+    if (!expireAt || Number.isNaN(expireAt) || expireAt <= Date.now()) {
+      expireAt = Date.now() + DURATION_MS;
+      localStorage.setItem(STORAGE_KEY, String(expireAt));
+    }
+
+    function updateTimer() {
+      const diff = Math.max(0, expireAt - Date.now());
+      const totalSec = Math.floor(diff / 1000);
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      countdownEl.textContent = `${h}:${m}:${s}`;
+      if (diff <= 0) {
+        statusEl.textContent = "Đã hết hạn 15h! Bấm GET KEY hoặc VÀO DISCORD.";
+      }
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    document.getElementById("copyKeyBtn").addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(KEY_CODE);
+        } else {
+          const input = document.getElementById("keyInput");
+          input.select();
+          document.execCommand("copy");
+        }
+        statusEl.textContent = "Đã copy key -AZHLAM-FREE-FJNK7A28- thành công!";
+      } catch (err) {
+        statusEl.textContent = "Không tự copy được, hãy giữ vào ô key để sao chép.";
+      }
+    });
+
+    document.getElementById("getKeyBtn").addEventListener("click", () => {
+      window.open(GET_KEY_URL, "_blank", "noopener,noreferrer");
+      statusEl.textContent = "Đang mở trang GET KEY...";
+    });
+
+    document.getElementById("discordBtn").addEventListener("click", () => {
+      window.open(DISCORD_URL, "_blank", "noopener,noreferrer");
+      statusEl.textContent = "Đang mở kênh Discord AzhLam...";
+    });
+  </script>
+</body>
+</html>
